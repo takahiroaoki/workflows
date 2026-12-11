@@ -1,0 +1,19 @@
+name: Notify Slack
+description: Send Slack notification
+
+inputs:
+  message:
+    required: true
+  webhook_url:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Send notification
+      uses: slackapi/slack-github-action@v4.1.0
+      with:
+        webhook: ${{ inputs.webhook_url }}
+        webhook-type: incoming-webhook
+        payload: |
+          text: ${{ inputs.message }}

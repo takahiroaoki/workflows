@@ -1,0 +1,23 @@
+
+name: Notify Slack
+
+on:
+  workflow_call:
+    inputs:
+      message:
+        description: Slack notification message
+        required: true
+        type: string
+    secrets:
+      SLACK_WEBHOOK_URL:
+        required: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Slack notification
+        uses: ./.github/actions/notify-slack
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          message: ${{ inputs.message }}
