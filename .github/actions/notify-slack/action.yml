@@ -15,5 +15,6 @@ runs:
       with:
         webhook: ${{ inputs.webhook_url }}
         webhook-type: incoming-webhook
+        # make message safe for yml parse
         payload: |
-          text: ${{ inputs.message }}
+          text: ${{ toJSON(inputs.message) }}
